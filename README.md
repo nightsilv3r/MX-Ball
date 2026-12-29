@@ -2,7 +2,7 @@
 
 **A rolling 26-key spherical mechanical keyboard and interactive 3D web playground.**
 
-![MX BALL 3D Sphere & Active Keys Demo](assets/mxball-demo.gif)
+![MX BALL Paint Demo](assets/mxball-demo.gif)
 
 MX BALL is a custom physical input device built from two 3D-printed hemispheres housing **26 radial Cherry MX switches** (`13` per hemisphere, mapped `A–Z`). Rolling the ball across a desk presses switches against the surface—translating real-world rolling motion and orientation into 2D drawings, multidimensional music, 3D games, and collaborative stories.
 
