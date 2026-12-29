@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MX BALL — Rolling 26-Key Playground</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='36%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ff6aa8'/%3E%3Cstop offset='60%25' stop-color='%23e82775'/%3E%3Cstop offset='100%25' stop-color='%238c1144'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='27' y='3' width='10' height='8' rx='2' fill='%2318181b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3Crect x='27' y='53' width='10' height='8' rx='2' fill='%2318181b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3Crect x='3' y='27' width='8' height='10' rx='2' fill='%2318181b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3Crect x='53' y='27' width='8' height='10' rx='2' fill='%2318181b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='23' fill='url(%23g)'/%3E%3Cpath d='M36 9.5 A23 23 0 0 1 36 54.5' fill='none' stroke='%234a0826' stroke-width='2.2' opacity='0.75'/%3E%3Cg transform='translate(20 20) rotate(-18)'%3E%3Crect x='-6' y='-6' width='12' height='12' rx='2.5' fill='%2318181b' stroke='%2352525b' stroke-width='1.2'/%3E%3Ccircle r='3.5' fill='none' stroke='%2371717a' stroke-width='1.1'/%3E%3C/g%3E%3Cg transform='translate(33 33) rotate(12)'%3E%3Crect x='-7' y='-7' width='14' height='14' rx='2.5' fill='%2318181b' stroke='%2352525b' stroke-width='1.2'/%3E%3Ccircle r='4.2' fill='none' stroke='%2371717a' stroke-width='1.1'/%3E%3Ccircle r='1.6' fill='%2371717a'/%3E%3C/g%3E%3Cg transform='translate(21 44) rotate(22)'%3E%3Crect x='-5.5' y='-5.5' width='11' height='11' rx='2.2' fill='%2318181b' stroke='%2352525b' stroke-width='1.2'/%3E%3Ccircle r='3' fill='none' stroke='%2371717a' stroke-width='1'/%3E%3C/g%3E%3Cg transform='translate(46 24) rotate(18)'%3E%3Crect x='-5' y='-5' width='10' height='10' rx='2' fill='%2318181b' stroke='%2338bdf8' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="mx-logo" aria-label="MX BALL">
+        <span class="mx-logo-text">MX</span>
+        <span class="mx-logo-3d" id="mx-logo-3d" aria-hidden="true"></span>
+        <span class="mx-logo-text">BALL</span>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Games and tools">
+        <button class="tab active" data-tab="paint" role="tab" aria-selected="true">
+          Paint
+        </button>
+        <button class="tab" data-tab="synth" role="tab" aria-selected="false">
+          Sound
+        </button>
+        <button class="tab" data-tab="maze" role="tab" aria-selected="false">
+          Maze
+        </button>
+        <button class="tab" data-tab="snake" role="tab" aria-selected="false">
+          Snake
+        </button>
+        <button class="tab" data-tab="space" role="tab" aria-selected="false">
+          Asteroids
+        </button>
+        <button class="tab" data-tab="story" role="tab" aria-selected="false">
+          Story
+        </button>
+        <button class="tab" data-tab="hardware" role="tab" aria-selected="false">
+          Hardware
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="tool-btn topbar-toggle active" id="btn-toggle-sphere" title="Toggle 3D Sphere window">
+          3D Sphere
+        </button>
+        <button class="tool-btn topbar-toggle active" id="btn-toggle-keys" title="Toggle Active Keys window">
+          Active Keys
+        </button>
+        <div class="divider"></div>
+        <button class="icon-btn theme-icon-btn" id="btn-theme-toggle" aria-label="Toggle Light / Dark theme" title="Switch to Light theme">
+          <!-- Fluent UI System Icon: Weather Sunny (shown in Dark mode to switch to Light) -->
+          <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M10 3a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 3Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-1.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Zm0 4.5a.75.75 0 0 1-.75-.75v-1.5a.75.75 0 0 1 1.5 0v1.5a.75.75 0 0 1-.75.75ZM3.75 10.75a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 0 1.5h-1.5Zm11 0a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 0 1.5h-1.5ZM5.05 5.05a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 1 1-1.06 1.06L5.05 6.11a.75.75 0 0 1 0-1.06Zm7.78 7.78a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 1 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06Zm2.12-7.78a.75.75 0 0 1 0 1.06l-1.06 1.06a.75.75 0 1 1-1.06-1.06l1.06-1.06a.75.75 0 0 1 1.06 0ZM7.17 12.83a.75.75 0 0 1 0 1.06l-1.06 1.06a.75.75 0 1 1-1.06-1.06l1.06-1.06a.75.75 0 0 1 1.06 0Z"/>
+          </svg>
+          <!-- Fluent UI System Icon: Weather Moon (shown in Light mode to switch to Dark) -->
+          <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M16.35 12.42a.75.75 0 0 0-.9-.26A5.75 5.75 0 0 1 7.84 4.55a.75.75 0 0 0-.99-.96A7 7 0 1 0 16.4 13.15a.75.75 0 0 0-.05-.73ZM10 15.5a5.5 5.5 0 0 1-3.95-9.33 7.25 7.25 0 0 0 7.78 7.78A5.48 5.48 0 0 1 10 15.5Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-stage">
+      <!-- TAB 1: ROLL PAINT -->
+      <section class="tab-panel active" id="panel-paint" role="tabpanel">
+        <div class="paint-stage">
+          <canvas id="paint-canvas"></canvas>
+
+          <!-- Unified Bottom Dock: Roll Paint -->
+          <div class="app-bottom-dock">
+            <div class="fluent-segmented" role="group" aria-label="Paint tools">
+              <button class="tool-btn active" data-brush="ink" title="Pencil / Smooth Ink">Pencil</button>
+              <button class="tool-btn" data-brush="spray" title="Speed-Sensitive Spray Paint">Spray</button>
+              <button class="tool-btn" data-brush="calligraphy" title="Angled Calligraphy Nib">Calligraphy</button>
+              <button class="tool-btn" data-brush="neon" title="Highlighter Glow">Glow</button>
+              <button class="tool-btn" data-brush="rainbow" title="Rainbow Brush">Rainbow</button>
+              <button class="tool-btn" data-brush="eraser" title="Eraser">Eraser</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group swatches" id="color-swatches">
+              <button class="swatch active" data-color="#18181b" style="--c:#18181b" title="Black"></button>
+              <button class="swatch" data-color="#e82775" style="--c:#e82775" title="MX Pink"></button>
+              <button class="swatch" data-color="#ef4444" style="--c:#ef4444" title="Red"></button>
+              <button class="swatch" data-color="#f97316" style="--c:#f97316" title="Orange"></button>
+              <button class="swatch" data-color="#eab308" style="--c:#eab308" title="Yellow"></button>
+              <button class="swatch" data-color="#22c55e" style="--c:#22c55e" title="Green"></button>
+              <button class="swatch" data-color="#0078d4" style="--c:#0078d4" title="Fluent Blue"></button>
+              <button class="swatch" data-color="#8b5cf6" style="--c:#8b5cf6" title="Purple"></button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group slider-group">
+              <label for="brush-size">Size</label>
+              <input type="range" id="brush-size" class="fluent-slider" min="2" max="28" value="8" style="--pct:23%" />
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group">
+              <button class="tool-btn" id="btn-center" title="Center sphere on canvas">Center</button>
+              <button class="tool-btn danger" id="btn-clear" title="Clear canvas">Clear</button>
+              <button class="tool-btn" id="btn-save" title="Download PNG">Save PNG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SOUND ROLL (MULTIDIMENSIONAL KLAVIER) -->
+      <section class="tab-panel" id="panel-synth" role="tabpanel">
+        <div class="maze-stage">
+          <div class="maze-viewport" id="synth-container"></div>
+
+          <div class="synth-toast mono" id="synth-toast"></div>
+
+          <!-- Unified Bottom Dock: Sound Roll -->
+          <div class="app-bottom-dock">
+            <div class="tool-group">
+              <select id="synth-preset" class="story-select" aria-label="Instrument sound">
+                <option value="grand">Grand Klavier</option>
+                <option value="rhodes">Rhodes EP</option>
+                <option value="celesta">Crystal Celesta</option>
+                <option value="synth">Analog Synth</option>
+                <option value="marimba">Warm Marimba</option>
+                <option value="organ">Space Organ</option>
+                <option value="guitar">Plucked Guitar</option>
+                <option value="trumpet">Brass Trumpet</option>
+              </select>
+              <select id="synth-scale" class="story-select" aria-label="Tonart">
+                <option value="major">C Dur</option>
+                <option value="minor">A Moll</option>
+                <option value="dminor">D Moll</option>
+                <option value="pentatonic">Pentatonik</option>
+                <option value="blues">Blues</option>
+                <option value="japanese">Hirajoshi (Japan)</option>
+                <option value="chromatic">Chromatisch (26)</option>
+              </select>
+              <button class="fluent-switch checked" id="btn-synth-sustain" role="switch" aria-checked="true">
+                <span class="fluent-switch-label">Sustain</span>
+                <span class="fluent-switch-track"><span class="fluent-switch-thumb"></span></span>
+              </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="dock-stat">
+              <span class="dock-stat-label">Notes</span>
+              <span class="dock-stat-value mono" id="synth-notes">—</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Register</span>
+              <span class="dock-stat-value mono" id="synth-register">Treble / Bass</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="dock-wave">
+              <canvas id="synth-waveform"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FULL-SCREEN 3D MAZE -->
+      <section class="tab-panel" id="panel-maze" role="tabpanel">
+        <div class="maze-stage">
+          <div class="maze-viewport" id="maze-container"></div>
+
+          <!-- Unified Bottom Dock: 3D Maze -->
+          <div class="app-bottom-dock">
+            <div class="dock-stat">
+              <span class="dock-stat-label">Stage</span>
+              <span class="dock-stat-value mono" id="maze-level">Level 1</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Gems</span>
+              <span class="dock-stat-value mono" id="maze-gems">0 / 6</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Time</span>
+              <span class="dock-stat-value mono" id="maze-time">0.0s</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group">
+              <button class="primary-btn" id="btn-maze-new" title="Generate a fresh maze">New Maze</button>
+            </div>
+          </div>
+
+          <div class="maze-win-overlay" id="maze-win-overlay" hidden>
+            <div class="maze-win-card">
+              <h2>Maze Cleared</h2>
+              <p id="maze-win-stats">Level 1 cleared</p>
+              <div class="continue-prompt">Press any key to continue</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FULL-SCREEN 3D SNAKE -->
+      <section class="tab-panel" id="panel-snake" role="tabpanel">
+        <div class="maze-stage">
+          <div class="maze-viewport" id="snake-container"></div>
+
+          <!-- Unified Bottom Dock: 3D Snake -->
+          <div class="app-bottom-dock">
+            <div class="dock-stat">
+              <span class="dock-stat-label">Score</span>
+              <span class="dock-stat-value mono" id="snake-score">0</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Length</span>
+              <span class="dock-stat-value mono" id="snake-length">0</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Best</span>
+              <span class="dock-stat-value mono" id="snake-best">0</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group">
+              <button class="tool-btn" id="btn-snake-pause">Pause</button>
+              <button class="tool-btn active" id="btn-snake-restart">Restart</button>
+            </div>
+          </div>
+
+          <div class="maze-win-overlay" id="snake-over-overlay" hidden>
+            <div class="maze-win-card snake-over-card">
+              <h2>Game Over</h2>
+              <p id="snake-over-stats">Score: 0</p>
+              <div class="continue-prompt">Press any key to continue</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ASTEROIDS (3D SPACE DODGER) -->
+      <section class="tab-panel" id="panel-space" role="tabpanel">
+        <div class="maze-stage">
+          <div class="maze-viewport" id="space-container"></div>
+
+          <!-- Unified Bottom Dock: Asteroids -->
+          <div class="app-bottom-dock">
+            <div class="dock-stat">
+              <span class="dock-stat-label">Score</span>
+              <span class="dock-stat-value mono" id="space-score">0</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Time</span>
+              <span class="dock-stat-value mono" id="space-time">0.0s</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Shield</span>
+              <span class="dock-stat-value mono" id="space-shield">None</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Blaster</span>
+              <span class="dock-stat-value mono" id="space-blaster">Off</span>
+            </div>
+            <div class="dock-stat">
+              <span class="dock-stat-label">Best</span>
+              <span class="dock-stat-value mono" id="space-best">0</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group">
+              <button class="tool-btn" id="btn-space-pause">Pause</button>
+              <button class="primary-btn" id="btn-space-restart">Restart</button>
+            </div>
+          </div>
+
+          <div class="maze-win-overlay" id="space-over-overlay" hidden>
+            <div class="maze-win-card snake-over-card">
+              <h2>Hull Breached</h2>
+              <p id="space-over-stats">Score: 0</p>
+              <div class="continue-prompt">Press any key to continue</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: ROLL STORY (AUTOCOMPLETE STORYTELLER) -->
+      <section class="tab-panel" id="panel-story" role="tabpanel">
+        <div class="story-layout">
+          <div class="story-main">
+            <div class="story-paper" id="story-output"></div>
+
+            <!-- Unified Bottom Dock: Roll Story -->
+            <div class="story-bottom-dock">
+              <div class="tool-group">
+                <select id="story-theme" class="story-select" aria-label="Story theme">
+                  <option value="adventure">MX Adventure (EN)</option>
+                  <option value="deutsch">Chaos-Story (DE)</option>
+                </select>
+                <button class="fluent-switch checked" id="btn-story-auto" role="switch" aria-checked="true">
+                  <span class="fluent-switch-label">Auto-Write</span>
+                  <span class="fluent-switch-track"><span class="fluent-switch-thumb"></span></span>
+                </button>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="dock-stat">
+                <span class="dock-stat-label">Next</span>
+                <span class="dock-stat-value" id="story-next-role">Adjective</span>
+              </div>
+              <div class="dock-stat">
+                <span class="dock-stat-label">Key</span>
+                <span class="dock-stat-value mono" id="story-buffer">—</span>
+              </div>
+              <div class="ac-chips" id="story-suggestions"></div>
+
+              <div class="divider"></div>
+
+              <div class="tool-group">
+                <span class="story-count mono" id="story-word-count">0 words</span>
+                <button class="tool-btn" id="btn-story-copy">Copy</button>
+                <button class="tool-btn danger" id="btn-story-clear">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: HARDWARE & KEYS (Fluent 2 Settings Layout) -->
+      <section class="tab-panel" id="panel-hardware" role="tabpanel">
+        <div class="hardware-view">
+          <div class="settings-page-header">
+            <h2>Hardware &amp; Keys</h2>
+            <p>Pair your MX sphere via Bluetooth and calibrate all 26 switches.</p>
+          </div>
+
+          <!-- 26-Switch Calibration -->
+          <div class="settings-section">
+            <div class="settings-section-title">26-Switch Hemisphere Calibration</div>
+            <div class="settings-group">
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-title">Switch Mapping &amp; Guided Wizard</div>
+                  <div class="settings-row-desc">
+                    Click any switch below to remap it individually, or run Guided Calibration to step through all 26 switches in order (auto-saved).
+                  </div>
+                </div>
+                <div class="settings-row-control cal-actions">
+                  <button class="primary-btn" id="btn-cal-guided">Guided Calibration (1→26)</button>
+                  <button class="tool-btn danger" id="btn-cal-cancel" hidden>Cancel</button>
+                  <div class="divider"></div>
+                  <button class="tool-btn" id="btn-cal-reset">Reset A–Z</button>
+                  <button class="tool-btn" id="btn-cal-export">Export JSON</button>
+                  <button class="tool-btn" id="btn-cal-import">Import JSON</button>
+                  <input type="file" id="file-cal-import" accept="application/json" hidden />
+                </div>
+              </div>
+
+              <div class="settings-cal-body">
+                <div class="cal-banner" id="cal-banner"></div>
+                <div class="fluent-progress" id="cal-progress-wrap" hidden>
+                  <div class="fluent-progress-fill" id="cal-progress-fill"></div>
+                </div>
+
+                <div class="cal-stage-well">
+                  <div class="hemispheres-wrap">
+                    <div class="hemi-panel">
+                      <div class="hemi-title">
+                        <span class="hemi-dot hemi-a"></span>
+                        <strong>Hemisphere A</strong>
+                        <span class="hemi-sub">13 buttons (Top)</span>
+                      </div>
+                      <div class="hemi-disc" id="hemi-disc-a"></div>
+                    </div>
+
+                    <div class="cal-viz-panel">
+                      <div class="hemi-title">
+                        <strong>3D Target View</strong>
+                      </div>
+                      <div class="cal-viz-box" id="cal-three-container"></div>
+                      <div class="cal-viz-caption mono" id="cal-viz-label">Hemi A · Pole (A)</div>
+                    </div>
+
+                    <div class="hemi-panel">
+                      <div class="hemi-title">
+                        <span class="hemi-dot hemi-b"></span>
+                        <strong>Hemisphere B</strong>
+                        <span class="hemi-sub">13 buttons (Bottom)</span>
+                      </div>
+                      <div class="hemi-disc" id="hemi-disc-b"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- GLOBAL DRAGGABLE & RESIZABLE ACTIVE KEYS / TELEMETRY WINDOW -->
+      <div class="viz-card telemetry-card" id="telemetry-card">
+        <div class="viz-header" id="telemetry-drag-handle" title="Drag to move">
+          <span class="viz-title">Active Keys</span>
+          <div class="viz-actions">
+            <button class="icon-btn" id="btn-telemetry-close" title="Close Active Keys">✕</button>
+          </div>
+        </div>
+        <div class="telemetry-body">
+          <div class="telemetry-keys mono" id="hud-keys">—</div>
+          <div class="telemetry-rows">
+            <div class="hud-row">
+              <span class="hud-label">Heading</span>
+              <span class="hud-value mono" id="hud-heading">0°</span>
+            </div>
+            <div class="hud-row">
+              <span class="hud-label">Position</span>
+              <span class="hud-value mono" id="hud-pos">0.0, 0.0</span>
+            </div>
+            <div class="hud-row">
+              <span class="hud-label">Speed</span>
+              <span class="hud-value mono" id="hud-speed">0.0 cm/s</span>
+            </div>
+          </div>
+        </div>
+        <div class="viz-resize-handle" id="telemetry-resize-handle" title="Drag to resize"></div>
+      </div>
+
+      <!-- GLOBAL FLOATING 3D SPHERE POPOVER (Available in all tabs via top-right 3D MX logo) -->
+      <div class="viz-card" id="viz-card">
+        <div class="viz-header" id="viz-drag-handle" title="Drag to move">
+          <span class="viz-title">3D Sphere</span>
+          <div class="viz-actions">
+            <button class="fluent-switch compact" id="btn-viz-autoroll" role="switch" aria-checked="false" title="Toggle global Auto-Roll">
+              <span class="fluent-switch-label">Auto-Roll</span>
+              <span class="fluent-switch-track"><span class="fluent-switch-thumb"></span></span>
+            </button>
+            <button class="icon-btn" id="btn-viz-fullscreen" title="Full Screen / Restore">⛶</button>
+            <button class="icon-btn" id="btn-viz-close" title="Close 3D view">✕</button>
+          </div>
+        </div>
+        <div class="viz-viewport" id="three-container"></div>
+        <div class="viz-footer">
+          <span id="viz-hemi">Top: Hemisphere A</span>
+          <span class="viz-speed mono" id="viz-speed">0.0 cm/s</span>
+        </div>
+        <div class="viz-resize-handle" id="viz-resize-handle" title="Drag to resize"></div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
